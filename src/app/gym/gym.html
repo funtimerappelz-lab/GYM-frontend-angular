@@ -1,0 +1,14 @@
+
+@if(!user()&&!showLogin()){<app-gym-public-landing [ctx]="self"/>}@else if(!user()){<app-gym-login [ctx]="self"/>}
+@else {<div class="app-shell"><app-gym-sidebar [ctx]="self"/>
+<section class="workspace"><header class="topbar"><div><span class="crumb">ATLAS /</span><b>{{pageTitle()}}</b></div><div class="top-right"><span class="date-label">{{todayLabel}}</span><button class="alert-button" (click)="go('alerts')">♧ @if(expiringMembers().length){<i>{{expiringMembers().length}}</i>}</button><span class="top-user"><i>{{initials(user()!.name)}}</i>{{user()!.name}}</span></div></header><main class="content">
+<app-gym-overview [ctx]="self"></app-gym-overview>
+<app-gym-members [ctx]="self"></app-gym-members>
+<app-gym-attendance [ctx]="self"></app-gym-attendance>
+<app-gym-schedule [ctx]="self"></app-gym-schedule>
+<app-gym-payments [ctx]="self"></app-gym-payments>
+<app-gym-trainers [ctx]="self"></app-gym-trainers>
+<app-gym-plans [ctx]="self"></app-gym-plans>
+<app-gym-alerts [ctx]="self"></app-gym-alerts>
+@if(toast()){<div class="toast" role="status">{{toast()}}<button (click)="toast.set('')">×</button></div>}
+</main></section></div>}

@@ -1,0 +1,7 @@
+<img class="class-photo" [src]="image" [alt]="title + ' training session'" loading="lazy">
+<div class="class-card-top"><span class="class-day">{{weekday}}<b>{{dayNumber}}</b></span><span class="badge">{{time}}</span></div>
+<p class="eyebrow">{{trainer}} · {{duration}} MIN</p>
+<h2>{{title}}</h2>
+<div class="class-capacity"><span>{{bookedCount}} booked</span><span>{{capacity-bookedCount}} spaces</span></div>
+<div class="capacity-track"><i [style.width.%]="capacity ? (bookedCount/capacity)*100 : 0"></i></div>
+@if(isMember){<button class="button" [class.primary]="!booked" [disabled]="booked||bookedCount>=capacity" (click)="reserve.emit(classId)">{{booked?'Place reserved':bookedCount>=capacity?'Class full':'Reserve a place'}}</button>}@else{<small class="subtle">{{bookedCount}} of {{capacity}} places reserved</small>}
